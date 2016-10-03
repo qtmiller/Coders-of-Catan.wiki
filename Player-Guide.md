@@ -4,6 +4,7 @@
 + Foreword
 + Where to Place PlayerAIs
 + Turn Overview
++ Game Board and Deck Overview
 + BasePlayer Class Requirements
 + GameMaster Methods
 + GameBoardView Methods
