@@ -17,9 +17,13 @@
 + GM rotates through each player until VP>10
 
 ## Navigating the Repository
-+ folder description from README
-+ where to place certain things
-+ editing the map and player list
+Description of Folders:
++ Games: Contains all game log files. Files are named using the datetime when the file was created.
++ Players: All player scripts must be contained here. The class inside the script must be named BasePlayer.
++ Reference: Supporting documentation for development will be located here including bug reporting.
++ Resources: Persistent data needed to setup the game will be stored here. The map data and player list used for each game are located here.
++ Source: Contains all code excluding player AIs. Feel free to inspect.
++ UnitTests: Created to contain unit tests for each module but importing cross folder was a pain in the ass so it's empty.
 
 ## Game Log Files
 + overview of file
