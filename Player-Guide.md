@@ -11,13 +11,13 @@
 
 
 ## Foreword
-Cheating is possible. Players must follow the rules in this document. Please correct main code if you have a solution.
+Cheating is possible. Players must follow the rules in this document. Please correct main code if you have a cheat proof solution.
 
 ## Where to Place PlayerAIs
 AI scripts are to be placed in the "Players" folder with a unique name. For the player script to be used in a game, it must be added to the "players.txt" file in the "Resources" folder. Ensure there are always 4 scripts to be loaded: they do not have to be unique.
 
 ## Turn Overview
-At the beginning of your turn, the Game Master will call your player's 'beginTurn' function. Your player class may then call any function from 'GBview' and any approved function from the 'GameMaster'. To complete your player's turn, return the 'beginTurn' function.
+At the beginning of your turn, the Game Master will call your player's 'beginTurn' function. Your player class may then call any function from 'GBview' and any approved function from the 'GameMaster'; your script may also use any of it's internal methods. To complete your player's turn, return the 'beginTurn' function.
 
 ## GameBoard and GameDeck Overview
 + example of board
@@ -30,9 +30,22 @@ At the beginning of your turn, the Game Master will call your player's 'beginTur
 + incomingTrade
 + selectTrade
 + moveRobber
++ over7Cards
 
 ## GameMaster Methods
-+ add list of available methods
++ trade
++ buy
++ playerHand
++ playerHandDev
++ playDevCard
++ calcVPs
 
 ## GameBoardView Methods
-+ add list of all methods
++ calcVPs
++ maritimeTrade (verifies only)
++ tileVerts
++ tileEdges
++ vertTiles
++ vertEdges
++ edgeTiles
++ edgeVerts
