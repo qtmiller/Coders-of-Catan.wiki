@@ -58,7 +58,8 @@ This function will return 'True' if the build is successful; in the future it wi
     self.GameMaster.buy('Road',[7,6])
     self.GameMaster.buy('Dev')
 
-+ playerHand
+### playerHand(playerID)
+Returns an array with resources in that player's row and a card count in the others.
 + playerHandDev
 + playDevCard
 + calcVPs
