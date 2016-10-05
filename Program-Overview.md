@@ -29,8 +29,13 @@ Description of Folders:
 + overview of file
 + the header
 + interpreting each turn
+When a game is simulated, the program writes all information necessary to recreate the game to a log file located in the "Games" directory. The log file is a human readable text file; in the future, a graphical interface may be used to review completed games.
+
+The start of the file contains all the necessary information to recreate the match including script names, script order, and map layout. These could be used to re-simulate a game with similar conditions or to initiate the GUI viewer.
+
+The majority of the log file recounts each players turns. The beginning of each line lists the game round and player's turn; the remainder of the line is a log of each action taken during a particular player's turn. After each players turn the current victory points are recorded.
 
 ## Notes on my code
-+ currently no input checks , exception handling, or input checks. all things a programmer should implement
++ currently no exception handling, or input checks. Things a half-decent programmer would implement.
 + I tried to document as best I could
 + learned a lot while developing so there may be inconsistencies between code written at different times
