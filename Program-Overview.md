@@ -16,6 +16,13 @@
 + simplified flow chart showing player turn
 + GM rotates through each player until VP>10
 
+The 'GameMaster' controls the flow of the game and function calls between players and the board. The game loops through each of the players' 'beginTurn' functions. The active player will then call any internal method or approved 'GameMaster' and 'GameBoardView' method to act during their turn. Once a player is finished their turn, they return their 'beginTurn' function and the GM will continue with the next player.
+
+There are some player functions, such as 'moveRobber', which will be called directly from the 'GameMaster'. These external methods should only do what is necessary to return the requested information.
+
+The diagram below provides a simplified overview of the game flow.
+![gameflow_overview](https://github.com/qtmiller/Coders-of-Catan/blob/master/Reference/Game%20Overview.png)
+
 ## Navigating the Repository
 Description of Folders:
 + Games: Contains all game log files. Files are named using the datetime when the file was created.
@@ -29,6 +36,7 @@ Description of Folders:
 + overview of file
 + the header
 + interpreting each turn
+
 When a game is simulated, the program writes all information necessary to recreate the game to a log file located in the "Games" directory. The log file is a human readable text file; in the future, a graphical interface may be used to review completed games.
 
 The start of the file contains all the necessary information to recreate the match including script names, script order, and map layout. These could be used to re-simulate a game with similar conditions or to initiate the GUI viewer.
