@@ -4,4 +4,4 @@ I created this program because I could never find 3 people to play and why make 
 
 ## Resources 
 + [Program Overview](https://github.com/qtmiller/Coders-of-Catan/wiki/Program-Overview)
-+ [Player Guide](qtmiller/coders-of-catan/wiki/Player-Guide)
++ [Player Guide](https://github.com/qtmiller/Coders-of-Catan/wiki/Player-Guide)
