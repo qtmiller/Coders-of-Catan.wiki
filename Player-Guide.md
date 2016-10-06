@@ -113,9 +113,38 @@ Provided a string list of cards and a playerID, this method will return 'True' i
     # Player has a settlement next to an Ore port
     self.gameBoardView.maritimeTrade(['Or','Or'],self.playerID)
 
-+ tileVerts
-+ tileEdges
-+ vertTiles
-+ vertEdges
-+ edgeTiles
-+ edgeVerts
+### tileVerts(hexTile)
+Returns a list of adjacent vertices for a given hex tile. Only valid vertices will be returned.
+
+    self.GameBoardView.tileVerts([3,5])
+    # returns [[2,9],[2,10],[2,11],[3,9],[3,10],[3,11]]
+
+### tileEdges(hexTile)
+Returns a list of adjacent edges for a given hex tile. Only valid edges will be returned.
+
+    self.GameBoardView.tileEdges([3,5])
+    # returns [[4,9],[4,10],[5,4],[5,5],[6,9],[6,10]]
+
+### vertTiles(vertex)
+Returns a list of adjacent hex tiles for a given vertex. Only valid hex tiles will be returned.
+
+    self.GameBoardView.tileVerts([3,5])
+    # returns [[3,2],[3,3],[4,3]]
+
+### vertEdges(vertex)
+Returns a list of adjacent edges for a given vertex. Only valid edges will be returned.
+
+    self.GameBoardView.vertEdges([3,5])
+    # returns [[5,2],[6,4],[6,5]]
+
+### edgeTiles(edge)
+Returns a list of adjacent hex tiles for a given edge. Only valid hex tiles will be returned.
+
+    self.GameBoardView.edgeTiles([3,5])
+    # returns [[2,5],[2,6]]
+
+### edgeVerts(edge)
+Returns a list of adjacent vertices for a given edge. Only valid vertices will be returned.
+
+    self.GameBoardView.edgeVerts([3,5])
+    # returns [[1,10],[2,10]]
