@@ -24,6 +24,14 @@ At the beginning of your turn, the Game Master will call your player's 'beginTur
 + board made of hexes, vertices, and edges
 + deck keeps track of who hold which cards
 
+The 'GameMaster' utilizes 2 classes to keep track of the game state: GameBoard and GameDeck. The implementation of these classes are not particularly important for player developers but, a general overview provides an understanding of what is actually happening during the game. The entire game is setup hierarchically with the 'GameMaster' at the head. The 'GameMaster' verifies any action involving both cards and the board; the 'GameDeck' handles any action relating to cards; the 'GameBoard' handles any action involving multiple pieces of the board; the individual board pieces (ie. tiles) handle anything directly related to them.
+
+The 'GameBoard' is made up of 3 smaller classes: tiles, vertices, and edges. These smaller pieces are arranged in a grid as seen below. The pattern in the grid system is non-obvious, and a bit of a pain, so the 'GameBoardView' class has several methods for finding adjacent coordinates.
+
+![gameboard_grid](https://github.com/qtmiller/Coders-of-Catan/raw/master/Reference/20161002_193508.jpg)
+
+The 'GameDeck' class maintains two lists of card objects: resource and development cards. The list never changes but the individual cards and assigned and retracted to players as needed during the game. Once assigned, the development cards can only be played: they will never be retracted. 
+
 ## BasePlayer Class Requirements
 This section outlines the methods your 'BasePlayer' class must have. All code excerpts are from random_ai.py.
 
