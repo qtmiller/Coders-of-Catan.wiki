@@ -2,7 +2,7 @@
 
 ## Table of Contents
 + Foreword
-+ Where to Place PlayerAIs
++ Where to Place Player AI Scripts
 + Turn Overview
 + Game Board and Deck Overview
 + BasePlayer Class Requirements
@@ -34,7 +34,7 @@ At the beginning of your turn, the Game Master will call your player's 'beginTur
 
 ## GameMaster Methods
 ### trade(offer, want, wantPlayers=[])
-Use this method to offer trades to other players. Offer and want arguments are string lists with resource types. The trade offer will be broadcast to all players unless playerIDs are specified in the wantPlayer argument; the wantPlayer argument is an integer list of the player IDs you want to offer the trade to. See the simple examples below.
+Use this method to offer trades to other players. Offer and want arguments are string lists with resource types. The trade offer will be broadcast to all players unless playerIDs are specified in the wantPlayer argument; the wantPlayer argument is an integer list of the player IDs you want to offer the trade to. If a player wishes to trade with the bank through a harbor or direct 4 to 1, pass a negative number for the wantPlayer argument. See the simple examples below.
 
 This method will return 'True' if the trade is completed with any player. The player's 'selectTrade' method will be called if multiple opponents make counter offers.
 
@@ -47,6 +47,10 @@ You can only offer trades during your own turn. You can counter offer trades dur
     offer2 = ['Wh']
     want2 = ['Or','Or']
     self.GameMaster.trade(offer2,want2,[1,3])
+    
+    offer3 = ['Wo','Wo','Wo']
+    want3 = ['Br']
+    self.GameMaster.trade(offer3,want3,-1)
 
 ### buy(item, location=None)
 Use this function to purchase buildings and development cards. Pass the string name as item and a 2 item list as location ([x,y]). The item will be change to an integer in the future.
@@ -90,8 +94,21 @@ Returns an array with the total victory points of each player. You can get the v
     # example return [4,6,3,6]
 
 ## GameBoardView Methods
-+ calcVPs
-+ maritimeTrade (verifies only)
+### calcVPs()
+This will return a list containing the victory points for each player from only the game board.
+
+    self.GameBoardView.calcVPs()
+    # example return [3,3,2,4]
+
+### maritimeTrade(cards, playerID)
+Provided a string list of cards and a playerID, this method will return 'True' if a given maritime trade is valid. Note that this does not actually execute the trade. To execute the trade you must call the 'GameMaster.trade' function with a -1 for the wantPlayer arguement.
+
+    # Player has a settlement adjacent to a 3 to 1 harbor
+    self.GameBoardView.maritimeTrade(['Sh','Sh','Sh'],self.playerID)
+    
+    # Player has a settlement next to an Ore port
+    self.gameBoardView.maritimeTrade(['Or','Or'],self.playerID)
+
 + tileVerts
 + tileEdges
 + vertTiles
