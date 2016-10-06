@@ -12,6 +12,12 @@
 + quick explanation of flow
 + what the player interacts with
 
+The entire game is setup hierarchically with the 'GameMaster' at the head. The 'GameMaster' verifies any action involving both cards and the board; the 'GameDeck' handles any action relating to cards, the cards themselves are just data structures; the 'GameBoard' handles any action involving multiple pieces of the board; the individual board pieces (ie. tiles) handle anything directly related to them. 
+
+The 'QuinnLogger', 'GameBoardView', and 'BasePlayer' scripts operate outside this heirarchy. 'QuinnLogger' is responsible for recording all in game actions. It is used by the main game components ('GameMaster', 'GameBoard', 'GameDeck') as their log. 'GameBoardView' acts as a buffer between the players and the actual 'GameBoard', it separates the utility functions with the modifying functions. 
+
+The 'BasePlayer' is entirely separate from the game group and only interacts with the 'GameMaster' and 'GameBoardView' as detailed in the [Player Guide](https://github.com/qtmiller/Coders-of-Catan/wiki/Player-Guide).
+
 ## General Game Flow
 + simplified flow chart showing player turn
 + GM rotates through each player until VP>10
