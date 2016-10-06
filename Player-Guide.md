@@ -43,7 +43,7 @@ You can only offer trades during your own turn. You can counter offer trades dur
     offer1 = ['Wh','Sh']
     want1 = ['Wo','Br']
     self.GameMaster.trade(offer1,want1)
-
+    
     offer2 = ['Wh']
     want2 = ['Or','Or']
     self.GameMaster.trade(offer2,want2,[1,3])
@@ -59,9 +59,25 @@ This function will return 'True' if the build is successful; in the future it wi
     self.GameMaster.buy('Dev')
 
 ### playerHand(playerID)
-Returns an array with resources in that player's row and a card count in the others.
-+ playerHandDev
-+ playDevCard
+Returns an array with resources in that player's row and a card count in the others. Player AIs must supply their player ID: one of those cheating opportunities.
+
+    # playerID = 2
+    self.GameMaster.playerHand(self.playerID)
+    # example return [[3],[2],['Sh','Wh','Or'],[]]
+
+### playerHandDev(playerID)
+Returns an array with development cards in that player's row and a card count in the others. Player AIs must supply their player ID: another one of those cheating opportunities.
+
+    # playerID = 2
+    self.GameMaster.playerHandDev(self.playerID)
+    # example return [[2],[],[],[1]]
+
+### playDevCard(card_value, extras=None)
+Call this function to play one of the development cards in your hand. Give the card_value as a string with the first 2 characters of the card name. (eg. Knight = "Kn", Year of Plenty = "Ye"). This will be changed to integers some day.
+
+The extras argument is dependent on the type of development card played: _Knight_ is handled by the moveRobber player method and does not require any extras; _Year of Plenty_ requires the two resource cards you wish to receive; _Monopoly_ requires the resource type to collect; _Road Building_ requires a pair of coordinates to build the roads; _Victory Points_ require no extras.
+
+    self.GameMaster.playDevCard('Kn')
 + calcVPs
 
 ## GameBoardView Methods
