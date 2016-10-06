@@ -11,7 +11,7 @@
 
 
 ## Foreword
-Cheating is possible. Players must follow the rules in this document. Please correct main code if you have a cheat proof solution.
+Cheating is possible. Players must follow the rules in this document. Please correct main code if you have a cheat proof solution. The player is only to call methods listed in this document with simple examples.
 
 ## Where to Place PlayerAIs
 AI scripts are to be placed in the "Players" folder with a unique name. For the player script to be used in a game, it must be added to the "players.txt" file in the "Resources" folder. Ensure there are always 4 scripts to be loaded: they do not have to be unique.
@@ -25,14 +25,91 @@ At the beginning of your turn, the Game Master will call your player's 'beginTur
 + deck keeps track of who hold which cards
 
 ## BasePlayer Class Requirements
-+ initialPlacement
-+ beginTurn
-+ incomingTrade
-+ selectTrade
-+ moveRobber
-+ over7Cards
+This section outlines the methods your 'BasePlayer' class must have. All code excerpts are from random_ai.py.
+
+### initialPlacement
+This function is called twice for each player at the beginning of the game. You must build one settlement and one road then return. This is another opportunity to cheat; changes to the GameMaster will be made soon to prevent additional buildings being created.
+
+    def initialPlacement(self):
+        x,y = None, None
+        ## pick random settlement location ##
+        while(True):
+            x = random.randint(0,len(self.GBview.vertices)-1)
+            y = random.randint(0,len(self.GBview.vertices[x])-1)
+            ## check if valid and empty ##
+            if self.GBview.vertices[x][y].valid and self.GBview.vertices[x][y].playerID == None:
+                if self.GM.buy('Settlement',[x,y]):
+                    ## find adj edges ##
+                    adj = self.GBview.vertEdges([x,y])
+                    self.GM.buy('Road',adj[random.randint(0,len(adj)-1)])
+                    break
+        return True
+
+### beginTurn
+This method is called each time your turn comes up. This is where you will place the main logic for your player. You can call the GameMaster and GameBoardView methods listed later in the document to perform game actions. Calls to other private functions within the player script are completely allowed. A simplified version of the random_ai turn logic is below; for more details, see 'random_ai' script (add link).
+
+    def beginTurn(self):
+        ## if player has necessary cards to buy an item ##
+            ## random chance to buy ##
+                ## random location selected if required ##
+            
+        ## if any res, rand chance to offer trade. offer 1 for 1 ##
+            ## offer random card for random != card ##
+
+        ## rand chance (~10%) to play any dev cards in hand ##
+            ## play random development card in hand ###
+
+### incomingTrade
+This will be called anytime another player has offered a trade to you. You'll know who is offering, what they are offering, and what they want in return. You will return a counter offer (can be equal to the original offer) or 'False' if you decline.
+
+    def incomingTrade(self, trade_offer):
+        ## 50/50 chance of accepting ##
+        if not random.randint(0,1):
+            return [trade_offer[1],trade_offer[0],self.playerID]
+        return False
+
+### selectTrade
+If multiple players accept one of your trade offers you will receive a list of counter offers. You need to return the index number of the trade you accept or a negative number to refuse all offers.
+
+    def selectTrade(self, trade_offers):
+        return random.randint(0,len(trade_offers)-1)
+
+### moveRobber
+The 'GameMaster' will call this function when a 7 is rolled on your turn. You will have to return a tile coordinate, playerID to steal from, and a random number to select a resource card.
+
+    def moveRobber(self):
+        ## pick random opponent settlement ##
+        x,y,settle_player = None,None,None
+        while(True):
+            x = random.randint(0,len(self.GBview.vertices)-1)
+            y = random.randint(0,len(self.GBview.vertices[x])-1)
+            settle_player = self.GBview.vertices[x][y].playerID
+            if (settle_player != None) and (settle_player != self.playerID):
+                break
+        ## place on random tile near opp settle ##
+        tiles = self.GBview.vertTiles([x,y])
+        location = tiles[random.randint(0,len(tiles)-1)]
+        
+        ## pick random card from player ##
+        seed = random.randint(1,20)
+
+        return [location, seed, settle_player]
+
+### over7Cards
+If a 7 is rolled and you have more than 7 cards you will need to select which ones to discard. Return a list of resources to discard. 
+
+    def over7Cards(self):
+        ## randomly select cards to throwaway ##
+        hands = self.GM.playerHand(self.playerID)
+        throwaway = []
+        num_cards = len(hands[self.playerID])
+        for j in range(int(num_cards/2)):
+            throwaway.append(hands[self.playerID][random.randint(0,num_cards-1)])
+        return throwaway 
 
 ## GameMaster Methods
+The player scripts should only call the 'GameMaster' methods listed below. All other methods are for game execution only and are not to be called.
+
 ### trade(offer, want, wantPlayers=[])
 Use this method to offer trades to other players. Offer and want arguments are string lists with resource types. The trade offer will be broadcast to all players unless playerIDs are specified in the wantPlayer argument; the wantPlayer argument is an integer list of the player IDs you want to offer the trade to. If a player wishes to trade with the bank through a harbor or direct 4 to 1, pass a negative number for the wantPlayer argument. See the simple examples below.
 
@@ -98,6 +175,8 @@ Returns an array with the total victory points of each player. You can get the v
     # example return [4,6,3,6]
 
 ## GameBoardView Methods
+All GameBoardView methods are available to the player. They are listed below.
+
 ### calcVPs()
 This will return a list containing the victory points for each player from only the game board.
 
