@@ -70,11 +70,15 @@ Returns an array with resources in that player's row and a card count in the oth
     # example return [[3],[2],['Sh','Wh','Or'],[]]
 
 ### playerHandDev(playerID)
-Returns an array with development cards in that player's row and a card count in the others. Player AIs must supply their player ID: another one of those cheating opportunities.
+Returns an array with unplayed development cards in that player's row and a card count in the others. Player AIs must supply their player ID: another one of those cheating opportunities.
 
     # playerID = 2
     self.GameMaster.playerHandDev(self.playerID)
     # example return [[2],[],[],[1]]
+    
+    # playerID = 0
+    self.GameMaster.playerHandDev(self.playerID)
+    # example return [['Kn','Vi'],[],[],[1]]
 
 ### playDevCard(card_value, extras=None)
 Call this function to play one of the development cards in your hand. Give the card_value as a string with the first 2 characters of the card name. (eg. Knight = "Kn", Year of Plenty = "Ye"). This will be changed to integers some day.
