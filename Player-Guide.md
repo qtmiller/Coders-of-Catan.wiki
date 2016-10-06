@@ -78,7 +78,16 @@ Call this function to play one of the development cards in your hand. Give the c
 The extras argument is dependent on the type of development card played: _Knight_ is handled by the moveRobber player method and does not require any extras; _Year of Plenty_ requires the two resource cards you wish to receive; _Monopoly_ requires the resource type to collect; _Road Building_ requires a pair of coordinates to build the roads; _Victory Points_ require no extras.
 
     self.GameMaster.playDevCard('Kn')
-+ calcVPs
+    self.GameMaster.playDevCard('Ye',['Sh','Wo'])
+    self.GameMaster.playDevCard('Mo',['Sh'])
+    self.GameMaster.playDevCard('Ro',[[4,6],[4,7]])
+    self.GameMaster.playDevCard('Vi')
+
+### calcVPs()
+Returns an array with the total victory points of each player. You can get the victory points from cards by subtracting the 'GameBoardView.calcVPs' array.
+
+    self.GameMaster.calcVPs()
+    # example return [4,6,3,6]
 
 ## GameBoardView Methods
 + calcVPs
